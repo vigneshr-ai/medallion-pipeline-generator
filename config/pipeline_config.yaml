@@ -1,0 +1,40 @@
+# config/pipeline_config.yaml
+# Non-sensitive configuration only — credentials go in .env
+
+project:
+  name: customer_pipeline
+  version: "3.0"
+
+source:
+  type: local
+  path: /data/raw/customers.csv
+  format: csv
+  has_header: true
+
+paths:
+  bronze: /data/bronze/customers/
+  silver: /data/silver/customers/
+  gold_summary: /data/gold/customer_summary/
+  gold_regional: /data/gold/regional_summary/
+
+target:
+  type: snowflake
+  database: ANALYTICS_DB
+  schema: CUSTOMER
+  warehouse: COMPUTE_WH
+  gold_table_1: customer_summary
+  gold_table_2: regional_summary
+  load_mode: overwrite
+
+dq:
+  bronze:
+    not_null_columns: [cust_id, cust_email]
+  silver:
+    not_null_columns: [customer_id, email]
+    allowed_status_values: ['ACTIVE', 'INACTIVE', 'PENDING']
+    age_min: 18
+    age_max: 100
+  gold_customer_summary:
+    min_row_count: 1
+  gold_regional_summary:
+    min_row_count: 1

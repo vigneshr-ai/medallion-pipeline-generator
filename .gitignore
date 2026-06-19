@@ -1,0 +1,22 @@
+# Credentials — NEVER commit
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Data files
+/data/
+
+# IDE
+.vscode/
+.idea/
+
+# Spark
+derby.log
+metastore_db/
+spark-warehouse/
