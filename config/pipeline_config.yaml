@@ -11,6 +11,7 @@ source:
   format: csv
   has_header: true
 
+
 paths:
   bronze: /data/bronze/customers/
   silver: /data/silver/customers/
